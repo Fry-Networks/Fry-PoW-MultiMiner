@@ -22,18 +22,20 @@ The command must report `OK`. Do not install any APK whose computed SHA-256 dige
 
 ## Signing Certificate Continuity
 
-All official Fry PoW MultiMiner Android release APKs are signed with the same release signing certificate so existing installations can upgrade in place (`adb install -r` or on-device installer) without uninstalling or losing wallet and pool settings.
+All official Fry PoW MultiMiner Android release APKs from **`v1.0.5`** onward are signed with the canonical Fry Networks RSA-4096 release signing certificate (`CN=Fry Networks, O=Fry Networks, C=US`, persisted in Fry Networks key management) so future releases upgrade cleanly in place (`adb install -r` or on-device installer) without losing wallet or pool settings.
 
-- **Canonical Signing Certificate SHA-256:**
-  `daea6df8b90ba385d67f6981fbe2e57d26a759297982c9e9fb4cdb6485318ce0`
+- **Canonical Signing Certificate SHA-256 (`v1.0.5+`):**
+  `86b42d028405dc9ab33244b8067586b6e621d102eb2b8118cf7228df68a715d8`
 
-Verify the APK signature before upgrading:
+> **One-Time Signing Key Rotation Notice (`v1.0.5`):** Releases prior to `v1.0.5` (including `v1.0.3`, signed with superseded certificate `daea6df8b90ba385d67f6981fbe2e57d26a759297982c9e9fb4cdb6485318ce0`) cannot be upgraded in place due to Android's package signature check. Uninstall the older build first, then install `FryPoW-v1.0.5-aosp.apk`. All subsequent releases (`v1.0.6+`) will upgrade in place cleanly using this canonical certificate.
+
+Verify the APK signature before installing or upgrading:
 
 ```bash
 apksigner verify --print-certs <release-artifact>.apk
 ```
 
-Confirm that the reported `Signer #1 certificate SHA-256 digest` matches `daea6df8b90ba385d67f6981fbe2e57d26a759297982c9e9fb4cdb6485318ce0`.
+Confirm that the reported `Signer #1 certificate SHA-256 digest` matches `86b42d028405dc9ab33244b8067586b6e621d102eb2b8118cf7228df68a715d8`.
 
 ## Mirror Parity (`Fry-Networks/fry-releases`)
 
